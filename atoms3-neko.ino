@@ -4,7 +4,7 @@
  * X Window 版 xneko (Masayuki Koba, 1990, Public Domain) の猫を
  * M5Stack AtomS3 / AtomS3R の内蔵デバイス (画面、IMU、ボタン) だけで動かす素朴な電子ペット。
  *
- * - 猫は 256x256 の枠付きの世界にいて、画面は猫を常に中央にとらえて世界を覗く。
+ * - 猫は 256x256 の世界にいて、画面は猫を常に中央にとらえて世界を覗く。世界の外は塗りつぶす。
  * - 傾けると、ゼロ位置からの相対的な傾きの方向 (8 方向) に猫が走る。
  * - ボタンのクリックでゼロ位置を再設定し、猫を世界の中央に戻してお座りさせる。
  * - ボタンの長押しで白黒反転。ゼロ位置と反転状態は Preferences (フラッシュの NVS) に保存する。
@@ -464,10 +464,10 @@ void drawWorld() {
   // 反転時は白地に黒、通常は黒地に白
   const uint16_t bg = settings.inverted ? TFT_WHITE : TFT_BLACK;
   const uint16_t fg = settings.inverted ? TFT_BLACK : TFT_WHITE;
-  canvas.fillScreen(bg);
 
-  // 世界の枠 (猫が動ける範囲の外周)
-  canvas.drawRect(-viewX - 1, -viewY - 1, WORLD_W + 2, WORLD_H + 2, fg);
+  // 世界の外を線と同じ色で塗りつぶし、猫が動ける範囲だけを背景色にする
+  canvas.fillScreen(fg);
+  canvas.fillRect(-viewX, -viewY, WORLD_W, WORLD_H, bg);
 
   // 猫 (xneko と同じく、寝ているときだけ絵の切り替えをゆっくりにする)
   const AnimationPattern &pat = ANIMATION[nekoState];
