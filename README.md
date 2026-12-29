@@ -10,7 +10,7 @@ X Window 版 [xneko](https://github.com/masayuki-koba/xneko) の猫を、M5Stack
 
 | 機種 | 動作確認 |
 | --- | --- |
-| M5Stack AtomS3 | 実機確認はこれから |
+| M5Stack AtomS3 | 実機確認済み |
 | M5Stack AtomS3R | 実機未確認 |
 
 画面、IMU、ボタンは [M5Unified](https://github.com/m5stack/M5Unified) を通して使います。機種の違いは M5Unified が実行時に判別するので、ビルドは両機種で共通です。
@@ -86,7 +86,7 @@ GitHub に push すると、GitHub Actions が `make install` と `make all` で
 | `NEKO_SPEED_PX_PER_SEC` | 走る速さ | 128 px/秒（xneko と同じ） |
 | `FRAME_MS` | 傾きの読み取り・位置の更新・画面の書き換えの周期 | 40 ms |
 | `TILT_ON_DEG` / `TILT_OFF_DEG` | 傾いたとみなす角度 / 水平に戻ったとみなす角度 | 8° / 6° |
-| `TILT_SWAP_XY` / `TILT_INVERT_X` / `TILT_INVERT_Y` | センサーの軸と画面の向きの対応 | 加速度の +X が画面の右、+Y が画面の上（推定） |
+| `TILT_SWAP_XY` / `TILT_INVERT_X` / `TILT_INVERT_Y` | センサーの軸と画面の向きの対応 | 加速度の +X が画面の右、+Y が画面の上 |
 | `BUTTON_LONGPRESS_MS` | 長押しとみなす時間 | 1000 ms |
 | `DEFAULT_INVERTED` | 保存データが無いときに白黒反転するか | true（反転） |
 

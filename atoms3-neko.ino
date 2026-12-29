@@ -53,7 +53,7 @@ const float TILT_OFF_DEG = 6.0f;
 const float ACCEL_SMOOTHING = 0.12f;  // FRAME_MS ごとに適用
 
 // センサーの軸と画面の向きの対応。
-// 初期値は「M5Unified の加速度の +X が画面の右、+Y が画面の上」を想定 (推定)。
+// 初期値は「M5Unified の加速度の +X が画面の右、+Y が画面の上」(AtomS3 の実機で確認済み)。
 // 実機で向きが合わない場合はここを変える。
 const bool TILT_SWAP_XY  = false;   // センサーの X と Y を入れ替える
 const bool TILT_INVERT_X = false;   // 画面の左右を反転する
